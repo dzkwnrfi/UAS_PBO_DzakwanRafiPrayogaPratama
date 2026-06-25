@@ -24,6 +24,7 @@ class MahasiswaPrestasi extends Mahasiswa {
         ];
     }
 
+    // Sinkronisasi Query dengan parameter objek koneksi $db
     public static function ambilDataPrestasi($db) {
         $query = "SELECT * FROM tabel_mahasiswa WHERE jenis_pembayaran = 'prestasi'";
         return $db->query($query);
