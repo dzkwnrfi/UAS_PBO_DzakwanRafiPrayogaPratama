@@ -14,7 +14,7 @@ class MahasiswaPrestasi extends Mahasiswa {
     }
 
     public function hitungTagihanSemester() {
-        return $this->tarifUKTNominal;
+        return $this->tarifUKTNominal * 0.25;
     }
 
     public function tampilkanSpesifikasiAkademik() {
@@ -22,6 +22,11 @@ class MahasiswaPrestasi extends Mahasiswa {
             'Nama Instansi Beasiswa' => $this->namaInstansiBeasiswa,
             'Minimal IPK Syarat' => $this->nominalIpkSyarat
         ];
+    }
+
+    public static function ambilDataPrestasi($db) {
+        $query = "SELECT * FROM tabel_mahasiswa WHERE jenis_pembayaran = 'prestasi'";
+        return $db->query($query);
     }
 
     public function getNamaInstansiBeasiswa() {

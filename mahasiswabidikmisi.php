@@ -24,6 +24,11 @@ class MahasiswaBidikmisi extends Mahasiswa {
         ];
     }
 
+    public static function ambilDataBidikmisi($db) {
+        $query = "SELECT * FROM tabel_mahasiswa WHERE jenis_pembayaran = 'Bidikmisi'";
+        return $db->query($query);
+    }
+
     public function getNomorKIPkuliah() {
         return $this->nomorKIPkuliah;
     }

@@ -14,7 +14,7 @@ class MahasiswaMandiri extends Mahasiswa {
     }
 
     public function hitungTagihanSemester() {
-        return $this->tarifUKTNominal;
+        return $this->tarifUKTNominal + 100000;
     }
 
     public function tampilkanSpesifikasiAkademik() {
@@ -22,6 +22,11 @@ class MahasiswaMandiri extends Mahasiswa {
             'Golongan UKT' => $this->golonganUkt,
             'Nama Wali' => $this->namaWali
         ];
+    }
+
+    public static function ambilDataMandiri($db) {
+        $query = "SELECT * FROM tabel_mahasiswa WHERE jenis_pembayaran = 'Mandiri'";
+        return $db->query($query);
     }
 
     public function getGolonganUkt() {
