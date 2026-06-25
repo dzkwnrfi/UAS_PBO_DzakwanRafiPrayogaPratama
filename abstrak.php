@@ -1,4 +1,5 @@
 <?php
+// abstrak.php
 
 abstract class Mahasiswa {
     protected $id_mahasiswa;
@@ -8,11 +9,11 @@ abstract class Mahasiswa {
     protected $tarifUKTNominal;
 
     public function __construct($id_mahasiswa, $nama_mahasiswa, $nim, $semester, $tarifUKTNominal) {
-        $this->id_mahasiswa = id_mahasiswa;
-        $this->nama_mahasiswa = nama_mahasiswa;
-        $this->nim = nim;
-        $this->semester = semester;
-        $this->tarifUKTNominal = tarifUKTNominal;
+        $this->id_mahasiswa = $id_mahasiswa;
+        $this->nama_mahasiswa = $nama_mahasiswa;
+        $this->nim = $nim;
+        $this->semester = $semester;
+        $this->tarifUKTNominal = $tarifUKTNominal;
     }
 
     abstract public function hitungTagihanSemester();
